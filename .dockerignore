@@ -1,0 +1,6 @@
+# Allow only what the image needs, so personal resume data stays out
+*
+!LICENSE
+!build.py
+!template.tex.j2
+!example.json

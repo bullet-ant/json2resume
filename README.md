@@ -41,6 +41,18 @@ The layout is in `template.tex.j2`.
 Git ignores PDFs and every JSON file in the project root except `example.json`,
 so your personal details don't get committed by accident.
 
+## Docker
+
+To skip the setup, use the prebuilt image. From the folder with your
+`resume.json`:
+
+```bash
+docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" ghcr.io/bullet-ant/json2resume resume.json
+```
+
+It takes the same options as `build.py`. Paths are relative to the current
+folder, which is the only one the container can see.
+
 ## Contributing
 
 Issues and pull requests are welcome. Run the tests before you open one:
