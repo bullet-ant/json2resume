@@ -1,0 +1,164 @@
+%-------------------------
+% Auto-generated from JSON -- do not edit directly
+% Based on https://github.com/jakegut/resume by Jake Gutierrez (MIT),
+% which is based on https://github.com/sb2nov/resume
+%------------------------
+
+\documentclass[letterpaper]{article}
+\usepackage[fontsize=11.5pt]{fontsize}
+
+\usepackage{lmodern}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+<% if icons %>\usepackage{fontawesome5}<% endif %>
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-5pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{{#1\vspace{-2pt}}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{0pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\let\resumeProjectHeading\resumeSubheading
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape << name >>} \\ \vspace{4pt}
+    <% if title %>\fontsize{15pt}{18pt}\selectfont\textit{<< title >>} \\ \vspace{6pt}<% endif %>
+    \small
+<%- set sep = joiner("|") %>
+<%- set contact = contact or {} %>
+<%- if contact.phone %><% if sep() %> $|$<% endif %>
+    <% if icons %>{\scriptsize\faPhone}\ <% endif %><< contact.phone >>
+<%- endif %>
+<%- if contact.email %><% if sep() %> $|$<% endif %>
+    <% if icons %>{\footnotesize\faEnvelope}\ <% endif %>\href{mailto:<< contact.email | url >>}{\underline{<< contact.email >>}}
+<%- endif %>
+<%- if contact.website %><% if sep() %> $|$<% endif %>
+    <% if icons %>{\footnotesize\faGlobe}\ <% endif %>\href{https://<< contact.website | url >>}{\underline{<< contact.website >>}}
+<%- endif %>
+<%- if contact.github %><% if sep() %> $|$<% endif %>
+    <% if icons %>{\footnotesize\faGithub}\ <% endif %>\href{https://github.com/<< contact.github | url >>}{\underline{<% if not icons %>github.com/<% endif %><< contact.github >>}}
+<%- endif %>
+<%- if contact.linkedin %><% if sep() %> $|$<% endif %>
+    <% if icons %>{\footnotesize\faLinkedinIn}\ <% endif %>\href{https://linkedin.com/in/<< contact.linkedin | url >>}{\underline{<% if not icons %>linkedin.com/in/<% endif %><< contact.linkedin >>}}
+<%- endif %>
+\end{center}
+
+%-----------SUMMARY-----------
+<% if summary %>
+\section{Summary}
+  \small{<< summary >>}
+\vspace{2pt}
+<% endif %>
+%-----------EXPERIENCE-----------
+<% if experience %>
+\section{Experience}
+  \resumeSubHeadingListStart
+<%- for job in experience %>
+
+    \resumeSubheading
+      {<< job.role >>}{<< job.dates >>}
+      {<< job.company >>}{<< job.location >>}
+<%- if job.bullets %>
+      \vspace{1pt}\resumeItemListStart
+<%- for bullet in job.bullets %>
+        \resumeItem{<< bullet >>}
+<%- endfor %>
+      \resumeItemListEnd\vspace{4pt}
+<%- endif %>
+<%- endfor %>
+
+  \resumeSubHeadingListEnd
+<% endif %>
+%-----------TECHNICAL SKILLS-----------
+<% if skills %>
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+<%- for skill in skills -%>
+<% if not loop.last %>
+     \textbf{<< skill.category >>}{: << skill.entries >>} \\
+<%- else %>
+     \textbf{<< skill.category >>}{: << skill.entries >>}
+<%- endif -%>
+<%- endfor %>
+    }}
+ \end{itemize}
+<% endif %>
+%-----------PROJECTS-----------
+<% if projects %>
+\section{Projects}
+    \resumeSubHeadingListStart
+<%- for project in projects %>
+      \resumeProjectHeading
+          {<< project.name >>}{<% if project.github %>\href{https://github.com/<< project.github | url >>}{<% if icons %>\faGithub<% else %>\underline{GitHub}<% endif %>}<% endif %>}
+          {<< (project.tech or []) | join(', ') >>}{}
+<%- if project.bullets %>
+          \vspace{1pt}\resumeItemListStart
+<%- for bullet in project.bullets %>
+            \resumeItem{<< bullet >>}
+<%- endfor %>
+          \resumeItemListEnd\vspace{4pt}
+<%- endif %>
+<%- endfor %>
+    \resumeSubHeadingListEnd
+<% endif %>
+%-----------EDUCATION-----------
+<% if education %>
+\section{Education}
+  \resumeSubHeadingListStart
+<%- for edu in education %>
+    \resumeSubheading
+      {<< edu.institution >>}{<< edu.dates >>}
+      {<< edu.degree >>}{<< edu.location >>}
+<%- endfor %>
+  \resumeSubHeadingListEnd
+<% endif %>
+\end{document}

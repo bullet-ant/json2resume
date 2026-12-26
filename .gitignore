@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+.pytest_cache/
+.venv/
+*.pdf
+# Resume data is personal (phone number, email): only the example is committed
+/*.json
+!/example.json

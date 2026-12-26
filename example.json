@@ -1,0 +1,43 @@
+{
+  "name": "Jane Doe",
+  "title": "Backend Engineer",
+  "contact": {
+    "phone": "+1 555 0100",
+    "email": "jane_doe@example.com",
+    "website": "example.com/~jane",
+    "github": "janedoe",
+    "linkedin": "janedoe"
+  },
+  "summary": "Backend engineer with **5 years** of experience in C# & Python.",
+  "experience": [
+    {
+      "role": "Software Engineer",
+      "company": "Acme R&D",
+      "location": "Remote",
+      "dates": "Jan 2022 -- Present",
+      "bullets": [
+        "**Cut p95 latency by 40%** by caching hot queries.",
+        "Saved ~$1,000/month by removing unused servers."
+      ]
+    }
+  ],
+  "skills": [
+    { "category": "Languages", "entries": "Python, C#, SQL" }
+  ],
+  "projects": [
+    {
+      "name": "Example Project",
+      "github": "janedoe/example_project",
+      "tech": ["C#", "Docker"],
+      "bullets": ["Built a small tool that does **one thing** well."]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Example University",
+      "location": "Springfield",
+      "degree": "B.Sc. in Computer Science",
+      "dates": "2017 -- 2021"
+    }
+  ]
+}
