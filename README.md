@@ -1,4 +1,4 @@
-# resume-pdf
+# json2resume
 
 Builds a resume PDF from a JSON file.
 
