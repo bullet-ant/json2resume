@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+from urllib.parse import quote
 
 from jinja2 import Environment, FileSystemLoader
 
@@ -36,7 +37,8 @@ class Url(str):
 def to_latex(value):
     """Escape every value the template prints, and turn **bold** into \\textbf{}."""
     if isinstance(value, Url):
-        return re.sub(r"([%&#_])", r"\\\1", value)
+        # Percent-encode everything else, so a link cannot smuggle in LaTeX commands
+        return re.sub(r"([%&#_])", r"\\\1", quote(value, safe="/:?#[]@!&'()*+,;=~%"))
     text = "".join(TEX_SPECIALS.get(ch, ch) for ch in str(value))
     return re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", text)
 
@@ -53,7 +55,19 @@ def render(data: dict, icons: bool) -> str:
         comment_end_string="#>",
     )
     env.filters["url"] = Url
-    return env.get_template("template.tex.j2").render(**data, icons=icons)
+    return env.get_template("template.tex.j2").render({**data, "icons": icons})
+
+
+def compile_pdf(tex: str, output: Path, **run_options) -> bool:
+    """Compile LaTeX source to output. Extra options go to subprocess.run."""
+    with tempfile.TemporaryDirectory() as tmp:
+        source = Path(tmp) / "resume.tex"
+        source.write_text(tex, encoding="utf-8")
+        if subprocess.run(["tectonic", "--untrusted", str(source)], **run_options).returncode:
+            return False
+        output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(source.with_suffix(".pdf"), output)
+    return True
 
 
 def main() -> None:
@@ -73,13 +87,8 @@ def main() -> None:
         raise SystemExit(f'Error: {args.json} must be a JSON object with a "name"')
 
     output = args.output or args.json.with_suffix(".pdf")
-    with tempfile.TemporaryDirectory() as tmp:
-        tex = Path(tmp) / "resume.tex"
-        tex.write_text(render(data, args.icons), encoding="utf-8")
-        if subprocess.run(["tectonic", str(tex)]).returncode:
-            raise SystemExit("Error: tectonic failed (see output above)")
-        output.parent.mkdir(parents=True, exist_ok=True)
-        shutil.move(tex.with_suffix(".pdf"), output)
+    if not compile_pdf(render(data, args.icons), output):
+        raise SystemExit("Error: tectonic failed (see output above)")
     print(f"Generated: {output}")
 
 

@@ -21,6 +21,14 @@ def test_url_keeps_tilde():
     assert to_latex(Url("example.com/~jane_d")) == r"example.com/~jane\_d"
 
 
+def test_url_cannot_inject_latex():
+    assert to_latex(Url(r"x}{\input{f}}")) == r"x\%7D\%7B\%5Cinput\%7Bf\%7D\%7D"
+
+
+def test_icons_key_in_data_is_ignored():
+    assert "fontawesome" not in render({"name": "Jane Doe", "icons": True}, icons=False)
+
+
 def test_only_name_is_required():
     tex = render({"name": "Jane Doe"}, icons=False)
     assert "Jane Doe" in tex
